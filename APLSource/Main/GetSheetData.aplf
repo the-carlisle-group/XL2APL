@@ -1,6 +1,7 @@
  GetSheetData←{
-     ⍝ ⍺ ←→ Workbook info space
+     ⍝ ⍺ ←→ Workbook info space ⎕NS extra parameters
      ⍝ ⍵ ←→ sheet name
+     GetStyle←⍺.⎕VGET⊂'QueryStyle' 0
      ⍺.RowsProcessed←0
      sn←⍵{0=≢⍺:⊃⍵ ⋄ ⍺}⍺.SheetNames
      i←⍺.SheetNames⍳⍥⎕C⊂sn
@@ -20,7 +21,9 @@
      p.PreviousHighRow←0
      p.EndOfRows←0
      p.(Data Rows Columns Header)←⊂⍬
-     _←ProcessBlocks p
+     p.QueryStyle←GetStyle
+     p.Style←0 3⍴0
+     _←GetStyle ProcessBlocks p
      _←Dispose¨z p.File
      p.Data←⍺ Truncate AssembleData p
      p.Header←AssembleHeader p

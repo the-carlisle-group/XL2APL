@@ -1,10 +1,10 @@
  ProcessCells←{
      ⍝ ⍺ ←→ Sheet Space
      ⍝ ⍵ ←→ ⎕XML matrix
-     ⍝ ← ←→ Cell row, column, values
+     ⍝ ← ←→ (Cell row, column, values) ⋄ (style mask, styles)
      p m←⍺ ⍵
      vi←⍸m[;1]∊,¨'v' 'is'
-     0∊⍴vi:⍬ ⍬ ⍬
+     0∊⍴vi:(⍬ ⍬ ⍬)(⍬ ⍬)
      ci←vi{⍵[⍵⍸⍺]}⍸m[;1]∊⊂,'c'
      v←m[vi;2]
      ca←m[ci;3]
@@ -18,5 +18,7 @@
      a←(an∊⊂,'r')/av
      r←1⊃⎕VFI' '@{⍵∊⎕A},∊a
      c←ColumnLookup a~¨⊂⎕D
-     r c v
+     si←ai/⍨sm←(an∊⊂,'s')∧(~av∊⊂,'0')
+     s←1⊃⎕VFI∊' ',¨av[⍸sm]
+     (r c v)(si∊⍨⍳≢v ⋄ s)
  }

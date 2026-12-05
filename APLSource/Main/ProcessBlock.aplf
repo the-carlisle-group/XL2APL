@@ -1,18 +1,20 @@
  ProcessBlock←{
      p←⍺
      m←⎕XML ⍵
-     (r c v)←p ProcessCells m
-     0∊⍴r:⍬ ⍬
+     ((r c v)(sm st))←p ProcessCells m
+     sm←(p.QueryStyle)×sm ⋄ st←(p.QueryStyle)/st
+     0∊⍴r:⍬ ⍬ ⍬
      (nr ri)←p ProcessRowIndices r
      (nc ci uc)←p ProcessColumnIndices c
      d←nr nc⍴⊂''
      d[↓⍉↑ri ci]←v
-     p.Block>1:uc(↑¨↓⍉d)
+     s←(⍉↑ri ci)[⍸sm;],st
+     p.Block>1:uc(↑¨↓⍉d)s
      p.FirstRow←p GetFirstRowWithData m
      i←p.WorkbookInfo
      sh←i.SkipBeforeHeader
      h←i.HeaderRows
      sd←i.SkipBeforeData
      p.Header←sh↓d↑⍨h+sh
-     uc(↑¨↓⍉d↓⍨sh+h+sd)
+     uc(↑¨↓⍉d↓⍨sh+h+sd)s
  }
