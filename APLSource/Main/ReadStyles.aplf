@@ -1,0 +1,38 @@
+ ReadStyles←{
+     ⍝ ⍺ ←→ Properties namespace
+     ⍝ ⍵ ←→ XML Data of styles
+     p←⍺ ⋄ m←⍵ ⋄ _←'dec'⎕CY'dfns'
+     Prune←{
+         i←⍸m[;1]∊⊂⍵
+         k←+\m[;0]=i⊃m[;0]
+         (k[i]=k)⌿m
+     }
+     Pargb←{0=≢⍵:⍬ ⋄ dec ⍵}
+     xfs←Prune'cellXfs'
+     xf←(xfs[;1]∊⊂'xf')⌿xfs
+     ⍝ Fills
+     fill←1↓Prune'fills'
+     k←+\2=fill[;0] ⋄ fills←≢∪k
+     fg←1⌷⍉⊃⍪⌿(fill[;1]∊⊂'fgColor')⌿fill[;3]
+     bg←1⌷⍉⊃⍪⌿(fill[;1]∊⊂'bgColor')⌿fill[;3]
+     (fgm bgm)←(⊂fill[;1]){⍺∊⊂⍵}¨'fgColor' 'bgColor'
+     cm←'rgb'∘≡⍤⊃¨fill[;3]
+     fgi←¯1+k/⍨cm∧fgm
+     bgi←¯1+k/⍨cm∧bgm
+     (fgColor bgColor)←⊂fills 4⍴0 255 255 255
+     fgColor[fgi;]←⍉(4⍴256)⊤{Pargb∊1↓,⍵}¨fill[⍸cm∧fgm;3]
+     bgColor[bgi;]←⍉(4⍴256)⊤{Pargb∊1↓,⍵}¨fill[⍸cm∧bgm;3]
+     ⍝ Fonts
+     font←Prune'fonts'
+     fk←¯1+(+\font[;1]∊⊂'font')
+     cm←'rgb'∘≡⍤⊃¨font[;3]
+     fntcnt←⊃1⊃⎕VFI⊃⌽⊃font[0;3]
+     fontColor←fntcnt 4⍴255 0 0 0
+     fontColor[cm/fk;]←⍉(4⍴256)⊤{Pargb∊1↓,⍵}¨font[⍸cm;3]
+     ⍝ fontId fillId
+     styles←↑{∊1∘⊃⍤⎕VFI¨1↓3↑1⌷⍉⍵}¨xf[;3]
+     p.StyleColorFont←(⊂styles[;0])⌷fontColor
+     p.StyleColorForeground←(⊂styles[;1])⌷fgColor
+     p.StyleColorBackground←(⊂styles[;1])⌷bgColor
+     0
+ }

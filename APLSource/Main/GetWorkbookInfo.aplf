@@ -1,6 +1,7 @@
  GetWorkbookInfo←{
      ⍝ ⍵ ←→ FQP of .xlsx file
-     ⍝   ←→ Space of usefull stuff
+     ⍝ ⍺ ←→ Namespace of useful parameters
+     ⍺←() ⋄ args←⍺
      a←OpenExcelFile ⍵
      p←⎕NS''
      p.FileName←⍵
@@ -19,6 +20,7 @@
      k←⍸m[;1]∊⊂'definedName'
      p.DefinedNames←'name'get m[k;3]
      p.DefinedValues←m[k;2]
+     _←p ReadStyles ⎕XML a ReadZipFile'xl/styles.xml'
      _←a GetFormatCodes p
      d←('/'∊⍕⌷a.Entries)⊃'\/'
      f←d@('/'∘=)
