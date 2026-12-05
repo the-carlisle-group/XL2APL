@@ -1,0 +1,11 @@
+ RunAllTests←{
+     _←'do'⎕CY'dfns'
+     tests←↓{'Test'≡4↑⍵}⍤1⍛⌿⊢⎕NL 3
+     res←{
+         fn←(' '≠⍵)/⍵
+         0::{⎕←'Exception caught on ',⍵ ⋄ 0}fn
+         _←(⍎do)fn,'⍬'
+         1
+     }¨tests
+     ~0∊res
+ }

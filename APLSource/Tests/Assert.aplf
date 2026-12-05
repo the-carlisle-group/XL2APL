@@ -1,0 +1,4 @@
+ Assert←{
+     sm←'Assert caught on',1↑1↓⎕SI
+     0∊⍵:sm ⎕SIGNAL 123 ⋄ 1
+ }
